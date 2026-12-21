@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/LendingBench/LendingBench.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Library.Lending/Library.Lending.csproj" />
+    <Project Path="src/Library.Data/Library.Data.csproj" />
+    <Project Path="src/Library.Api/Library.Api.csproj" />
+    <Project Path="src/InterfacesDemo/InterfacesDemo.csproj" />
+    <Project Path="src/CatalogDemo/CatalogDemo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Library.Lending.Tests/Library.Lending.Tests.csproj" />
+  </Folder>
+</Solution>
