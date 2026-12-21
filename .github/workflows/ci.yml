@@ -1,0 +1,38 @@
+name: Library CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check SQLite constraints
+        run: python3 tools/check_schema.py
+      - name: Restore
+        run: dotnet restore Library.slnx --configfile NuGet.Config
+      - name: Build
+        run: dotnet build Library.slnx --configuration Release --no-restore
+      - name: Test and collect coverage
+        run: dotnet test Library.slnx --configuration Release --no-build --collect 'XPlat Code Coverage' --settings tests/coverage.runsettings --results-directory TestResults
+      - name: Verify coverage
+        run: python3 tools/coverage_summary.py TestResults --require-full | tee coverage.txt
+        shell: bash
+      - name: Sample lending performance
+        run: dotnet run --project bench/LendingBench --configuration Release --no-build | tee performance.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-and-performance
+          path: |
+            TestResults
+            coverage.txt
+            performance.txt
