@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Library.Lending/Library.Lending.csproj" />
+    <ProjectReference Include="../Library.Data/Library.Data.csproj" />
+  </ItemGroup>
+</Project>
